@@ -277,8 +277,7 @@ footer {
 }
 
 /* MEMBERS */
-
-.member-category {
+  .member-category {
   margin-top: 12px;
   border: 1px solid #292929;
   background: #101010;
@@ -347,6 +346,22 @@ footer {
   letter-spacing: 4px;
   margin: 30px 0 12px;
 }
+
+
+/* SUPABASE / ADMIN */
+#members-status { margin: 24px 0; }
+.admin-access { margin-top: 55px; }
+.admin-box { background:#101010; border:1px solid #292929; padding:22px; }
+.admin-hint { color:#999; font-size:12px; line-height:1.7; margin:0 0 14px; }
+.admin-form { display:grid; grid-template-columns:repeat(auto-fit,minmax(190px,1fr)); gap:12px; }
+.admin-form input { width:100%; min-width:0; padding:14px; color:#fff; background:#080808; border:1px solid #444; font-size:13px; }
+.admin-form input:focus { outline:1px solid #aaa; }
+.admin-form button { border:0; cursor:pointer; }
+.admin-topline { display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; }
+.member-row { display:flex; align-items:center; justify-content:space-between; gap:10px; }
+.member-delete { border:1px solid #555; background:transparent; color:#bbb; padding:7px 9px; font-size:10px; cursor:pointer; }
+.member-delete:hover { color:#fff; border-color:#fff; }
+.member-empty { color:#777; font-size:12px; padding:12px 0; }
 
 @keyframes appear {
   from {
@@ -455,7 +470,6 @@ footer {
     Euphoria Flood — Telegram-флуд,
     созданный для общения, знакомств
     и приятного времяпрепровождения.
-
     Здесь можно найти новых друзей,
     делиться эмоциями, обсуждать любимые
     фандомы и проводить время в компании
@@ -522,178 +536,35 @@ footer {
     список персонажей и исполнителей.
   </p>
 
-  <div class="member-subtitle">01 / K-POP</div>
+  <div id="members-status" class="description" style="margin-top:24px">Загружаем список участников…</div>
+  <div id="members-container"></div>
 
-  <details class="member-category">
-    <summary>STRAY KIDS</summary>
-    <div class="member-list">
-      <div class="member-item">Бан Чан</div>
-      <div class="member-item">Феликс</div>
-      <div class="member-item">Сынмин</div>
-      <div class="member-item">Чонин</div>
+  <div class="admin-access" id="admin-access">
+    <div class="member-subtitle">ADMINISTRATION / УПРАВЛЕНИЕ</div>
+    <div id="login-box" class="admin-box">
+      <p class="admin-hint">Вход доступен только владельцу и совладельцу проекта.</p>
+      <form id="login-form" class="admin-form">
+        <input id="admin-email" type="email" placeholder="Электронная почта" autocomplete="username" required>
+        <input id="admin-password" type="password" placeholder="Пароль" autocomplete="current-password" required>
+        <button class="btn white" type="submit">ВОЙТИ</button>
+      </form>
+      <p id="auth-message" class="admin-hint" role="status"></p>
     </div>
-  </details>
 
-  <details class="member-category">
-    <summary>BTS</summary>
-    <div class="member-list">
-      <div class="member-item">Чимин</div>
+    <div id="management-box" class="admin-box" hidden>
+      <div class="admin-topline">
+        <p class="admin-hint">Вы вошли как администратор.</p>
+        <button id="logout-button" class="btn outline" type="button">ВЫЙТИ</button>
+      </div>
+      <form id="add-member-form" class="admin-form">
+        <input id="new-member-name" type="text" maxlength="80" placeholder="Имя участника" required>
+        <input id="new-member-fandom" type="text" maxlength="100" placeholder="Фандом / категория" required>
+        <button class="btn white" type="submit">ДОБАВИТЬ УЧАСТНИКА</button>
+      </form>
+      <p id="management-message" class="admin-hint" role="status"></p>
+      <p class="admin-hint">Кнопки удаления появятся рядом с участниками.</p>
     </div>
-  </details>
-
-  <details class="member-category">
-    <summary>ENHYPEN</summary>
-    <div class="member-list">
-      <div class="member-item">Сонхун</div>
-    </div>
-  </details>
-
-  <details class="member-category">
-    <summary>ITZY</summary>
-    <div class="member-list">
-      <div class="member-item">Черён</div>
-    </div>
-  </details>
-
-  <details class="member-category">
-    <summary>BABYMETAL</summary>
-    <div class="member-list">
-      <div class="member-item">Моа-метал</div>
-    </div>
-  </details>
-
-  <details class="member-category">
-    <summary>CORTIS</summary>
-    <div class="member-list">
-      <div class="member-item">Джунхун</div>
-      <div class="member-item">Сонхен</div>
-      <div class="member-item">Мартин</div>
-    </div>
-  </details>
-
-  <details class="member-category">
-    <summary>BLACKPINK</summary>
-    <div class="member-list">
-      <div class="member-item">Розэ</div>
-    </div>
-  </details>
-
-  <div class="member-subtitle">02 / МАНХВЫ</div>
-
-  <details class="member-category">
-    <summary>НОЧЬ У БЕРЕГА</summary>
-    <div class="member-list">
-      <div class="member-item">Ыйхен</div>
-      <div class="member-item">Теджу</div>
-    </div>
-  </details>
-
-  <details class="member-category">
-    <summary>ШАМПАНСКОЕ И РОЗЫ</summary>
-    <div class="member-list">
-      <div class="member-item">Цезарь</div>
-    </div>
-  </details>
-
-  <details class="member-category">
-    <summary>ПОМЕНЯТЬСЯ МЕСТАМИ</summary>
-    <div class="member-list">
-      <div class="member-item">Пак Джуён</div>
-    </div>
-  </details>
-
-  <div class="member-subtitle">03 / ИГРЫ</div>
-
-  <details class="member-category">
-    <summary>HOTLINE MIAMI</summary>
-    <div class="member-list">
-      <div class="member-item">Алекс</div>
-    </div>
-  </details>
-
-  <details class="member-category">
-    <summary>MINESWEEPER</summary>
-    <div class="member-list">
-      <div class="member-item">Свипер</div>
-    </div>
-  </details>
-
-  <details class="member-category">
-    <summary>STRANGE SMP</summary>
-    <div class="member-list">
-      <div class="member-item">Шарпнесс</div>
-      <div class="member-item">Джудлоу</div>
-    </div>
-  </details>
-
-  <details class="member-category">
-    <summary>ROBLOX DOORS</summary>
-    <div class="member-list">
-      <div class="member-item">Глаз</div>
-    </div>
-  </details>
-
-  <div class="member-subtitle">04 / ДОРАМЫ</div>
-
-  <details class="member-category">
-    <summary>ДВОЙНОЙ ПУТЬ</summary>
-    <div class="member-list">
-      <div class="member-item">Дзянь Му</div>
-    </div>
-  </details>
-
-  <div class="member-subtitle">05 / ДРУГИЕ ФАНДОМЫ</div>
-
-  <details class="member-category">
-    <summary>MARVEL</summary>
-    <div class="member-list">
-      <div class="member-item">Тони Старк</div>
-    </div>
-  </details>
-
-  <details class="member-category">
-    <summary>THE SEARCH FOR THE LEVIATHAN (TSFTL)</summary>
-    <div class="member-list">
-      <div class="member-item">Хаммер5718</div>
-    </div>
-  </details>
-
-  <details class="member-category">
-    <summary>GACHIAKUTA</summary>
-    <div class="member-list">
-      <div class="member-item">Амо</div>
-    </div>
-  </details>
-
-  <div class="member-subtitle">06 / ИСТОРИЯ</div>
-
-  <details class="member-category">
-    <summary>ИСТОРИЧЕСКИЕ ЛИЧНОСТИ</summary>
-    <div class="member-list">
-      <div class="member-item">Наполеон Бонапарт</div>
-      <div class="member-item">Жозефина Бонапарт (Джезофина)</div>
-    </div>
-  </details>
-
-  <div class="member-subtitle">07 / ПОЛИТИКА</div>
-
-  <details class="member-category">
-    <summary>ПОЛИТИЧЕСКИЕ ФИГУРЫ</summary>
-    <div class="member-list">
-      <div class="member-item">Зеленский</div>
-      <div class="member-item">Путин</div>
-    </div>
-  </details>
-
-  <div class="member-subtitle">08 / СТРИМЕРЫ</div>
-
-  <details class="member-category">
-    <summary>СТРИМЕРЫ</summary>
-    <div class="member-list">
-      <div class="member-item">Дипинс</div>
-    </div>
-  </details>
-
+  </div>
 </section>
 
 <div class="divider"></div>
@@ -723,9 +594,7 @@ footer {
     Перед вступлением ознакомься с информацией
     о нашем флуде или обратись к администрации.
   </p>
-
   <div class="cards" style="margin-top:30px">
-
     <div class="contact">
       <h3>ИНФОРМАЦИЯ</h3>
       <p>Ознакомься с нашим проектом.</p>
@@ -767,5 +636,178 @@ footer {
   MADE WITH LOVE FOR OUR COMMUNITY
 </footer>
 
-</body>
-</html>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+(() => {
+  const SUPABASE_URL = 'https://nbsagsxzxexlezmhyenb.supabase.co';
+  const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_L13luKini5TgGV4VIbogZg_uB96Sqlj';
+  const client = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
+
+  const groupSections = [
+    { title: '01 / K-POP', names: ['STRAY KIDS','BTS','ENHYPEN','ITZY','BABYMETAL','CORTIS','BLACKPINK'] },
+    { title: '02 / МАНХВЫ', names: ['НОЧЬ У БЕРЕГА','ШАМПАНСКОЕ И РОЗЫ','ПОМЕНЯТЬСЯ МЕСТАМИ'] },
+    { title: '03 / ИГРЫ', names: ['HOTLINE MIAMI','MINESWEEPER','STRANGE SMP','ROBLOX DOORS'] },
+    { title: '04 / ДОРАМЫ', names: ['ДВОЙНОЙ ПУТЬ'] },
+    { title: '05 / ДРУГИЕ ФАНДОМЫ', names: ['MARVEL','THE SEARCH FOR THE LEVIATHAN (TSFTL)','GACHIAKUTA'] },
+    { title: '06 / ИСТОРИЯ', names: ['ИСТОРИЧЕСКИЕ ЛИЧНОСТИ'] },
+    { title: '07 / ПОЛИТИКА', names: ['ПОЛИТИЧЕСКИЕ ФИГУРЫ'] },
+    { title: '08 / СТРИМЕРЫ', names: ['СТРИМЕРЫ'] }
+  ];
+  const statusEl = document.getElementById('members-status');
+  const container = document.getElementById('members-container');
+  const loginBox = document.getElementById('login-box');
+  const managementBox = document.getElementById('management-box');
+  const authMessage = document.getElementById('auth-message');
+  const managementMessage = document.getElementById('management-message');
+  let isAdmin = false;
+
+  const normalized = value => value.trim().toLocaleUpperCase('ru');
+
+  function renderMembers(rows) {
+    container.innerHTML = '';
+    const byFandom = new Map();
+    rows.forEach(row => {
+      const key = row.fandom;
+      if (!byFandom.has(key)) byFandom.set(key, []);
+      byFandom.get(key).push(row);
+    });
+
+    const rendered = new Set();
+    function renderCategory(name) {
+      const rowsForFandom = byFandom.get(name) || [];
+      rendered.add(name);
+      const details = document.createElement('details');
+      details.className = 'member-category';
+      const summary = document.createElement('summary');
+      summary.textContent = name;
+      const list = document.createElement('div');
+      list.className = 'member-list';
+      rowsForFandom.forEach(row => {
+        const item = document.createElement('div');
+        item.className = 'member-item member-row';
+        const nameSpan = document.createElement('span');
+        nameSpan.textContent = row.display_name;
+        item.appendChild(nameSpan);
+        if (isAdmin) {
+          const remove = document.createElement('button');
+          remove.className = 'member-delete';
+          remove.type = 'button';
+          remove.textContent = 'УДАЛИТЬ';
+          remove.addEventListener('click', () => deleteMember(row.id, row.display_name));
+          item.appendChild(remove);
+        }
+        list.appendChild(item);
+      });
+      if (!rowsForFandom.length) {
+        const empty = document.createElement('div');
+        empty.className = 'member-empty';
+        empty.textContent = 'Пока нет участников';
+        list.appendChild(empty);
+      }
+      details.append(summary, list);
+      container.appendChild(details);
+    }
+    groupSections.forEach(section => {
+      const subtitle = document.createElement('div');
+      subtitle.className = 'member-subtitle';
+      subtitle.textContent = section.title;
+      container.appendChild(subtitle);
+      section.names.forEach(renderCategory);
+    });
+
+    const extra = [...byFandom.keys()].filter(name => !rendered.has(name)).sort((a,b) => a.localeCompare(b, 'ru'));
+    if (extra.length) {
+      const subtitle = document.createElement('div');
+      subtitle.className = 'member-subtitle';
+      subtitle.textContent = '09 / НОВЫЕ КАТЕГОРИИ';
+      container.appendChild(subtitle);
+      extra.forEach(renderCategory);
+    }
+  }
+
+  async function loadMembers() {
+    statusEl.textContent = 'Загружаем список участников…';
+    const { data, error } = await client.from('participants').select('id, display_name, fandom').order('fandom').order('display_name');
+    if (error) {
+      statusEl.textContent = 'Не удалось загрузить участников. Проверь подключение и настройки базы Supabase.';
+      console.error(error);
+      return;
+    }
+    statusEl.textContent = data.length ? Участников в базе: ${data.length} : 'Список пока пуст. После переноса участников из старого списка они появятся здесь.';
+    renderMembers(data);
+  }
+
+  async function checkAdmin(session) {
+    isAdmin = false;
+    if (session?.user) {
+      const { data, error } = await client.from('admins').select('user_id').eq('user_id', session.user.id).maybeSingle();
+      isAdmin = !error && !!data;
+    }
+    loginBox.hidden = isAdmin;
+    managementBox.hidden = !isAdmin;
+    await loadMembers();
+  }
+
+  document.getElementById('login-form').addEventListener('submit', async event => {
+    event.preventDefault();
+    authMessage.textContent = 'Проверяем вход…';
+    const email = document.getElementById('admin-email').value.trim();
+    const password = document.getElementById('admin-password').value;
+    const { data, error } = await client.auth.signInWithPassword({ email, password });
+    if (error) {
+      authMessage.textContent = 'Не удалось войти. Проверь почту и пароль.';
+      return;
+    }
+    const { data: adminRow, error: adminError } = await client.from('admins').select('user_id').eq('user_id', data.user.id).maybeSingle();
+    if (adminError || !adminRow) {
+      await client.auth.signOut();
+      authMessage.textContent = 'У этого аккаунта нет прав администратора.';
+      return;
+    }
+    authMessage.textContent = '';
+    document.getElementById('admin-password').value = '';
+    await checkAdmin(data.session);
+  });
+
+  document.getElementById('logout-button').addEventListener('click', async () => {
+    await client.auth.signOut();
+    isAdmin = false;
+    managementBox.hidden = true;
+    loginBox.hidden = false;
+    authMessage.textContent = 'Вы вышли из аккаунта.';
+    await loadMembers();
+  });
+
+  document.getElementById('add-member-form').addEventListener('submit', async event => {
+    event.preventDefault();
+    if (!isAdmin) return;
+    const display_name = document.getElementById('new-member-name').value.trim();
+    const fandom = document.getElementById('new-member-fandom').value.trim();
+    if (!display_name || !fandom) return;
+    managementMessage.textContent = 'Добавляем участника…';
+    const { error } = await client.from('participants').insert({ display_name, fandom });
+    if (error) {
+      managementMessage.textContent = 'Не удалось добавить. Проверь настройки базы данных.';
+      console.error(error);
+      return;
+    }
+    document.getElementById('add-member-form').reset();
+    managementMessage.textContent = 'Участник добавлен.';
+    await loadMembers();
+  });
+
+  async function deleteMember(id, name) {
+    if (!isAdmin || !confirm(Удалить участника «${name}»?)) return;
+    managementMessage.textContent = 'Удаляем участника…';
+    const { error } = await client.from('participants').delete().eq('id', id);
+    if (error) {
+      managementMessage.textContent = 'Не удалось удалить участника.';
+      console.error(error);
+      return;
+    }
+    managementMessage.textContent = 'Участник удалён.';
+    await loadMembers();
+  }
+
+  cli
